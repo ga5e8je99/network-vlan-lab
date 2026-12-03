@@ -7,6 +7,7 @@ if [ "${LAB_INNER:-}" != 1 ]; then
   if [ "$(id -u)" = 0 ]; then exec env LAB_INNER=1 unshare -nm "$SELF" "$@"; fi
   exec env LAB_INNER=1 unshare -Urnm "$SELF" "$@"
 fi
+mount -t tmpfs tmpfs /run 2>/dev/null && mkdir -p /run/netns
 source ./lab.sh
 pass=0; fail=0
 check() { # check "name" expect(ok|fail) cmd...
